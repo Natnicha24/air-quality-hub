@@ -1,4 +1,3 @@
-import { Button } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -6,30 +5,31 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { useTranslations } from "@/i18n";
-import { HorizontalSlideIcon } from "@/icons";
-import { recentOrdersData } from "./data";
-import OrderRow from "./order-row";
+import { formatDateTime } from "@/utils/format-date-time";
+import type { IAirQualityData } from "../../hook/get-weather";
+import OrderRow, { type RankingRow } from "./order-row";
 
-export default function RecentOrders() {
-  const t = useTranslations("ecommerce.recentOrders");
-  const tCommon = useTranslations("common");
+interface IRecentOrders {
+  data?: IAirQualityData
+}
+
+export default function RankingOrders({ data }: IRecentOrders) {
+
+  const { time = [], pm10, pm2_5 } = data?.hourly ?? {};
+
+  const ranking: RankingRow[] = time
+    .map((t, i) => ({ time: t, pm10: pm10?.[i] ?? null, pm2_5: pm2_5?.[i] ?? null }))
+    .filter((row): row is RankingRow => row.pm2_5 !== null)
+    .sort((a, b) => b.pm2_5 - a.pm2_5)
+    .slice(0, 5);
 
   return (
     <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white px-4 pt-4 pb-3 sm:px-6 dark:border-gray-800 dark:bg-white/3">
       <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h3 className="text-lg font-semibold text-gray-800 dark:text-white/90">
-            {t("title")}
+            Top 5 Highest PM2.5 Hours
           </h3>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <Button variant="outline">
-            <HorizontalSlideIcon />
-            {tCommon("filter")}
-          </Button>
-          <Button variant="outline">{tCommon("seeAll")}</Button>
         </div>
       </div>
       <div className="max-w-full overflow-x-auto">
@@ -41,34 +41,39 @@ export default function RecentOrders() {
                 isHeader
                 className="py-3 text-start text-xs font-medium text-gray-500 dark:text-gray-400"
               >
-                {t("products")}
+                Time
               </TableCell>
               <TableCell
                 isHeader
-                className="py-3 text-start text-xs font-medium text-gray-500 dark:text-gray-400"
+                className="py-3 text-end text-xs font-medium text-gray-500 dark:text-gray-400"
               >
-                {t("category")}
+                PM10
               </TableCell>
               <TableCell
                 isHeader
-                className="py-3 text-start text-xs font-medium text-gray-500 dark:text-gray-400"
+                className="py-3 text-end text-xs font-medium text-gray-500 dark:text-gray-400"
               >
-                {t("price")}
-              </TableCell>
-              <TableCell
-                isHeader
-                className="py-3 text-start text-xs font-medium text-gray-500 dark:text-gray-400"
-              >
-                {t("status")}
+                PM2.5
               </TableCell>
             </TableRow>
           </TableHeader>
 
           {/* Table Body */}
           <TableBody className="divide-y divide-gray-100 dark:divide-gray-800">
-            {recentOrdersData.map((order) => (
-              <OrderRow key={order.id} order={order} />
-            ))}
+            {ranking.length === 0 ? (
+              <TableRow>
+                <TableCell
+                  colSpan={3}
+                  className="py-6 text-center text-sm text-gray-500 dark:text-gray-400"
+                >
+                  Loading…
+                </TableCell>
+              </TableRow>
+            ) : (
+              ranking.map((row) => (
+                <OrderRow key={formatDateTime(row.time)} row={row} />
+              ))
+            )}
           </TableBody>
         </Table>
       </div>

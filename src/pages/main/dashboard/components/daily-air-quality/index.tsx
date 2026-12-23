@@ -88,7 +88,7 @@ export default function DailyAirQuality({ data }: IDailyAirQuality) {
     <div className="flex h-full flex-col justify-between rounded-2xl border border-gray-200 bg-gray-100 dark:border-gray-800 dark:bg-white/3">
       <div className="shadow-default flex flex-1 flex-col justify-between rounded-2xl bg-white px-5 pt-5 pb-5 sm:px-6 sm:pt-6 sm:pb-11 dark:bg-gray-900">
         <CardHeader />
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 h-full items-center">
           <div>
             <div className="relative">
               <div className="max-h-45 overflow-hidden" id="chartDarkStyle">
