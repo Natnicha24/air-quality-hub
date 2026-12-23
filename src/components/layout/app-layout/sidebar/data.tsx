@@ -15,7 +15,7 @@ export const navItems: NavItem[] = [
   {
     icon: <LayoutGridIcon className="size-6" />,
     key: "dashboard",
-    subItems: [{ key: "ecommerceHome", path: "/" }],
+    path: "/"
   },
   {
     icon: <CalendarIcon className="size-6" />,

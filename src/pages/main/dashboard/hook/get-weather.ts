@@ -1,0 +1,85 @@
+import { useQuery } from '@tanstack/react-query';
+import { fetchWeatherApi } from 'openmeteo';
+
+export interface IAirQualityParams {
+  latitude: number;
+  longitude: number;
+  hourly?: string[];
+  past_days?: number;
+  forecast_days?: number;
+}
+
+export interface IAirQualityData {
+  coordinates: {
+    latitude: number;
+    longitude: number;
+    elevation: number;
+    utcOffsetSeconds: number;
+  };
+  hourly: {
+    time: Date[];
+    pm10: Float32Array | null;
+    pm2_5: Float32Array | null;
+  };
+}
+
+const AIR_QUALITY_URL = 'https://air-quality-api.open-meteo.com/v1/air-quality';
+
+const fetchAirQuality = async ({
+  latitude,
+  longitude,
+  hourly = ['pm10', 'pm2_5'],
+  past_days = 7,
+  forecast_days = 7,
+}: IAirQualityParams): Promise<IAirQualityData> => {
+  const responses = await fetchWeatherApi(AIR_QUALITY_URL, {
+    latitude,
+    longitude,
+    hourly,
+    past_days,
+    forecast_days,
+  });
+
+  const response = responses[0];
+  if (!response) {
+    throw new Error('No air quality data returned');
+  }
+
+  const utcOffsetSeconds = response.utcOffsetSeconds();
+  const hourlyData = response.hourly();
+  if (!hourlyData) {
+    throw new Error('Missing hourly air quality data');
+  }
+
+  const start = Number(hourlyData.time());
+  const end = Number(hourlyData.timeEnd());
+  const interval = hourlyData.interval();
+  const length = (end - start) / interval;
+
+  return {
+    coordinates: {
+      latitude: response.latitude(),
+      longitude: response.longitude(),
+      elevation: response.elevation(),
+      utcOffsetSeconds,
+    },
+    hourly: {
+      time: Array.from(
+        { length },
+        (_, i) => new Date((start + i * interval + utcOffsetSeconds) * 1000),
+      ),
+      pm10: hourlyData.variables(0)?.valuesArray() ?? null,
+      pm2_5: hourlyData.variables(1)?.valuesArray() ?? null,
+    },
+  };
+};
+
+export function useAirQuality(params: IAirQualityParams) {
+  const hourlyKey = [...(params.hourly ?? ['pm10', 'pm2_5'])].sort();
+
+  return useQuery({
+    queryKey: ['air-quality', params.latitude, params.longitude, hourlyKey],
+    queryFn: () => fetchAirQuality(params),
+    staleTime: 10 * 60 * 1000, // ข้อมูลอากาศไม่ได้เปลี่ยนทุกวินาที
+  });
+}

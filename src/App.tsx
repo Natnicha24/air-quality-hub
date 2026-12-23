@@ -1,6 +1,5 @@
 import AppLayout from "./components/layout/app-layout";
 import CalendarPage from "./pages/main/calendar";
-import EcommercePage from "./pages/main/dashboard/ecommerce";
 import FormElementsPage from "./pages/main/forms/form-elements";
 import { BlankPage, Error404Page } from "./pages/main/pages";
 import ProfilePage from "./pages/main/profile";
@@ -16,6 +15,7 @@ import Images from "./pages/others/ui-elements/images";
 import "flatpickr/dist/flatpickr.css";
 import { Route, Routes } from "react-router";
 import Videos from "./pages/others/ui-elements/videos";
+import EcommercePage from "./pages/main/dashboard";
 
 export default function App() {
   return (
