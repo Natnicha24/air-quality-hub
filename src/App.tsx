@@ -1,5 +1,8 @@
+import "flatpickr/dist/flatpickr.css";
+import { Route, Routes } from "react-router";
 import AppLayout from "./components/layout/app-layout";
 import CalendarPage from "./pages/main/calendar";
+import DashBoardPage from "./pages/main/dashboard";
 import FormElementsPage from "./pages/main/forms/form-elements";
 import { BlankPage, Error404Page } from "./pages/main/pages";
 import ProfilePage from "./pages/main/profile";
@@ -12,17 +15,17 @@ import Avatars from "./pages/others/ui-elements/avatars";
 import Badges from "./pages/others/ui-elements/badges";
 import Buttons from "./pages/others/ui-elements/buttons";
 import Images from "./pages/others/ui-elements/images";
-import "flatpickr/dist/flatpickr.css";
-import { Route, Routes } from "react-router";
 import Videos from "./pages/others/ui-elements/videos";
-import EcommercePage from "./pages/main/dashboard";
 
 export default function App() {
   return (
     <Routes>
       {/* Dashboard Layout */}
       <Route element={<AppLayout />}>
-        <Route index element={<EcommercePage />} />
+        <Route index element={<DashBoardPage />} />
+
+        <Route path="/pm10" element={<BasicTablesPage />} />
+        <Route path="/pm2_5" element={<BasicTablesPage />} />
 
         {/* Others Page */}
         <Route path="/profile" element={<ProfilePage />} />

@@ -8,7 +8,7 @@ import StatisticsChart from "./components/statistics-chart";
 import { THAILAND_PROVINCE_COORDS, type IProvinceCoord } from "./const/th_province";
 import { useAirQuality } from "./hook/get-weather";
 
-export default function EcommercePage() {
+export default function DashBoardPage() {
   const [value, setValue] = useState<IProvinceCoord>(THAILAND_PROVINCE_COORDS[0]);
 
   const { data } = useAirQuality({
