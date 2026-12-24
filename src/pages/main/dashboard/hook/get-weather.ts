@@ -42,6 +42,8 @@ const fetchAirQuality = async ({
     latitude,
     longitude,
     hourly,
+    // interpret start/end dates (and daily boundaries) in the location's timezone
+    timezone: 'auto',
     ...(useDateRange
       ? { start_date, end_date }
       : { past_days, forecast_days }),
@@ -71,9 +73,11 @@ const fetchAirQuality = async ({
       utcOffsetSeconds,
     },
     hourly: {
+      // hourlyData.time() returns real instants — do NOT add utcOffsetSeconds,
+      // local date getters already render the correct wall-clock time
       time: Array.from(
         { length },
-        (_, i) => new Date((start + i * interval + utcOffsetSeconds) * 1000),
+        (_, i) => new Date((start + i * interval) * 1000),
       ),
       pm10: hourlyData.variables(0)?.valuesArray() ?? null,
       pm2_5: hourlyData.variables(1)?.valuesArray() ?? null,
