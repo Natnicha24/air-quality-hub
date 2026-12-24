@@ -1,13 +1,12 @@
 import {
   BoxIcon,
-  CalendarIcon,
   LayoutGridIcon,
   ListIcon,
   PageIcon,
   PieChartIcon,
   PluginIcon,
   TableIcon,
-  UserCircleIcon,
+  UserCircleIcon
 } from "@/icons";
 import type { NavItem } from "./types";
 
@@ -18,9 +17,12 @@ export const navItems: NavItem[] = [
     path: "/"
   },
   {
-    icon: <CalendarIcon className="size-6" />,
-    key: "calendar",
-    path: "/calendar",
+    key: "tables",
+    icon: <TableIcon className="size-6" />,
+    subItems: [
+      { key: "pm10", path: "/pm10", pro: false },
+      { key: "pm2_5", path: "/pm2_5", pro: false },
+    ],
   },
   {
     icon: <UserCircleIcon className="size-6" />,
