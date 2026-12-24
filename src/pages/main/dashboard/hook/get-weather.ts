@@ -87,6 +87,6 @@ export function useAirQuality(params: IAirQualityParams) {
   return useQuery({
     queryKey: ['air-quality', params.latitude, params.longitude, hourlyKey, params.start_date, params.end_date],
     queryFn: () => fetchAirQuality(params),
-    staleTime: 10 * 60 * 1000, // ข้อมูลอากาศไม่ได้เปลี่ยนทุกวินาที
+    staleTime: 10 * 60 * 1000,
   });
 }
