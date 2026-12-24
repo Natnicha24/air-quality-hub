@@ -16,6 +16,8 @@ import Badges from "./pages/others/ui-elements/badges";
 import Buttons from "./pages/others/ui-elements/buttons";
 import Images from "./pages/others/ui-elements/images";
 import Videos from "./pages/others/ui-elements/videos";
+import Pm10 from "./pages/main/tables/pm10";
+import Pm2_5 from "./pages/main/tables/pm2_5";
 
 export default function App() {
   return (
@@ -24,8 +26,8 @@ export default function App() {
       <Route element={<AppLayout />}>
         <Route index element={<DashBoardPage />} />
 
-        <Route path="/pm10" element={<BasicTablesPage />} />
-        <Route path="/pm2_5" element={<BasicTablesPage />} />
+        <Route path="/pm10" element={<Pm10 />} />
+        <Route path="/pm2_5" element={<Pm2_5 />} />
 
         {/* Others Page */}
         <Route path="/profile" element={<ProfilePage />} />
