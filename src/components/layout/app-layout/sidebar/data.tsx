@@ -9,6 +9,7 @@ import {
   UserCircleIcon
 } from "@/icons";
 import type { NavItem } from "./types";
+import { Cloud } from "lucide-react";
 
 export const navItems: NavItem[] = [
   {
@@ -18,7 +19,7 @@ export const navItems: NavItem[] = [
   },
   {
     key: "airQuality",
-    icon: <TableIcon className="size-6" />,
+    icon: <Cloud className="size-6" />,
     subItems: [
       { key: "pm10", path: "/pm10", pro: false },
       { key: "pm2_5", path: "/pm2_5", pro: false },
