@@ -13,7 +13,7 @@ const badgeVariants = cva(
         ghost: "bg-transparent",
       },
       color: {
-        primary: "",
+        primary: "bg-brand-50 text-brand-500 dark:bg-brand-500/15 dark:text-brand-400",
         success: "",
         error: "",
         warning: "",

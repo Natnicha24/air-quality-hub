@@ -7,6 +7,9 @@ export interface IAirQualityParams {
   hourly?: string[];
   past_days?: number;
   forecast_days?: number;
+  /** 'YYYY-MM-DD' — when both are set, they take precedence over past_days/forecast_days */
+  start_date?: string;
+  end_date?: string;
 }
 
 export interface IAirQualityData {
@@ -31,13 +34,17 @@ const fetchAirQuality = async ({
   hourly = ['pm10', 'pm2_5'],
   past_days = 7,
   forecast_days = 7,
+  start_date,
+  end_date,
 }: IAirQualityParams): Promise<IAirQualityData> => {
+  const useDateRange = Boolean(start_date && end_date);
   const responses = await fetchWeatherApi(AIR_QUALITY_URL, {
     latitude,
     longitude,
     hourly,
-    past_days,
-    forecast_days,
+    ...(useDateRange
+      ? { start_date, end_date }
+      : { past_days, forecast_days }),
   });
 
   const response = responses[0];
@@ -78,7 +85,7 @@ export function useAirQuality(params: IAirQualityParams) {
   const hourlyKey = [...(params.hourly ?? ['pm10', 'pm2_5'])].sort();
 
   return useQuery({
-    queryKey: ['air-quality', params.latitude, params.longitude, hourlyKey],
+    queryKey: ['air-quality', params.latitude, params.longitude, hourlyKey, params.start_date, params.end_date],
     queryFn: () => fetchAirQuality(params),
     staleTime: 10 * 60 * 1000, // ข้อมูลอากาศไม่ได้เปลี่ยนทุกวินาที
   });

@@ -27,11 +27,15 @@ interface TableCellProps extends React.TdHTMLAttributes<HTMLTableCellElement> {
 }
 
 const Table: React.FC<TableProps> = ({ children, className }) => {
-  return <table className={`min-w-full ${className}`}>{children}</table>;
+  return (
+    <div className="overflow-hidden rounded-lg border border-gray-200">
+      <table className={`min-w-full bg-white dark:bg-gray-900 ${className}`}>{children}</table>
+    </div>
+  );
 };
 
 const TableHeader: React.FC<TableHeaderProps> = ({ children, className }) => {
-  return <thead className={className}>{children}</thead>;
+  return <thead className={`border-b bg-[#ECF3FF] border-gray-200 ${className}`}>{children}</thead>;
 };
 
 const TableBody: React.FC<TableBodyProps> = ({ children, className }) => {
@@ -50,7 +54,7 @@ const TableCell: React.FC<TableCellProps> = ({
 }) => {
   const CellTag = isHeader ? "th" : "td";
   return (
-    <CellTag className={` ${className}`} {...props}>
+    <CellTag className={`border-b p-5 border-gray-200 ${className}`} {...props}>
       {children}
     </CellTag>
   );

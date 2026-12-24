@@ -18,7 +18,6 @@ export default function DashBoardPage() {
     past_days: 7,
     forecast_days: 0,
   });
-  console.log(data);
   const pm10Series = data?.hourly?.pm10;
   const pm25Series = data?.hourly?.pm2_5;
   const latestPm10 = pm10Series?.[pm10Series.length - 1];

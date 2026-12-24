@@ -1,7 +1,6 @@
 import "flatpickr/dist/flatpickr.css";
 import { Route, Routes } from "react-router";
 import AppLayout from "./components/layout/app-layout";
-import CalendarPage from "./pages/main/calendar";
 import DashBoardPage from "./pages/main/dashboard";
 import FormElementsPage from "./pages/main/forms/form-elements";
 import { BlankPage, Error404Page } from "./pages/main/pages";
@@ -31,7 +30,7 @@ export default function App() {
 
         {/* Others Page */}
         <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/calendar" element={<CalendarPage />} />
+        {/* <Route path="/calendar" element={<CalendarPage />} /> */}
         <Route path="/blank" element={<BlankPage />} />
 
         {/* Forms */}

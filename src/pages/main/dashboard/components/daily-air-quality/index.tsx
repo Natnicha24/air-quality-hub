@@ -14,9 +14,6 @@ interface IDailyAirQuality {
 export default function DailyAirQuality({ data, time = new Date() }: IDailyAirQuality) {
   const { theme } = useTheme();
 
-  console.log("pm10", data.pm10);
-  console.log("pm2.5", data.pm2_5);
-
   const series10 = [data.pm10];
   const series2_5 = [data.pm2_5];
   const options: ApexOptions = {

@@ -17,7 +17,7 @@ export const navItems: NavItem[] = [
     path: "/"
   },
   {
-    key: "tables",
+    key: "airQuality",
     icon: <TableIcon className="size-6" />,
     subItems: [
       { key: "pm10", path: "/pm10", pro: false },
