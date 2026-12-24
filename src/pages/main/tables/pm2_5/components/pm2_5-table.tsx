@@ -1,7 +1,7 @@
 import DataTable, { type IDataTableColumn } from "@/components/shared/data-table";
 import type { IAirQualityData } from "@/pages/main/dashboard/hook/get-weather";
 import { useMemo } from "react";
-import BadgeStatus from "./badge-status";
+import Pm2_5BadgeStatus from "./pm2_5-badge-status";
 
 interface IPm2_5Table {
     data?: IAirQualityData;
@@ -39,7 +39,7 @@ const columns: IDataTableColumn<Pm25Row>[] = [
     },
     {
         header: "Status",
-        render: (row) => BadgeStatus({pm2_5: row.pm2_5}),
+        render: (row) => <Pm2_5BadgeStatus pm2_5={row.pm2_5 ?? 0} />,
         className: 'text-end',
         sortKey: (row) => row.pm2_5,
     },
@@ -47,7 +47,7 @@ const columns: IDataTableColumn<Pm25Row>[] = [
 
 function Pm2_5Table({ data,loading }: IPm2_5Table) {
     const rows = useMemo<Pm25Row[]>(() => {
-        const { time = [], pm10, pm2_5 } = data?.hourly ?? {}
+        const { time = [],pm10, pm2_5 } = data?.hourly ?? {}
         // map first (new array), then reverse -> newest readings on top
         return time
             .map((t, i) => ({

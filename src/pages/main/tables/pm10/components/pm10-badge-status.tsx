@@ -1,0 +1,25 @@
+import { Badge } from "@/components/ui/badge"
+
+interface IPm10BadgeStatus {
+    pm10: number
+}
+
+function Pm10BadgeStatus({ pm10 }: IPm10BadgeStatus) {
+    if (pm10 < 51) {
+        return <Badge variant="light" color="primary">Very Good</Badge>
+    }
+    else if (pm10 < 81) {
+        return <Badge variant="light" color="success">Good</Badge>
+    }
+    else if (pm10 < 121) {
+        return <Badge variant="light" color="gray">Moderate</Badge>
+    }
+    else if (pm10 < 181) {
+        return <Badge variant="light" color="warning">Unhealthy</Badge>
+    }
+    else {
+        return <Badge variant="light" color="error">Very Unhealthy</Badge>
+    }
+}
+
+export default Pm10BadgeStatus

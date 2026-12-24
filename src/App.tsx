@@ -5,7 +5,6 @@ import DashBoardPage from "./pages/main/dashboard";
 import FormElementsPage from "./pages/main/forms/form-elements";
 import { BlankPage, Error404Page } from "./pages/main/pages";
 import ProfilePage from "./pages/main/profile";
-import BasicTablesPage from "./pages/main/tables/basic-tables";
 import { AuthLayout, SignInPage, SignUpPage } from "./pages/others/auth";
 import BarChartPage from "./pages/others/charts/bar-chart";
 import LineChartPage from "./pages/others/charts/line-chart";
@@ -37,7 +36,7 @@ export default function App() {
         <Route path="/form-elements" element={<FormElementsPage />} />
 
         {/* Tables */}
-        <Route path="/basic-tables" element={<BasicTablesPage />} />
+        {/* <Route path="/basic-tables" element={<BasicTablesPage />} /> */}
 
         {/* Ui Elements */}
         <Route path="/alerts" element={<Alerts />} />

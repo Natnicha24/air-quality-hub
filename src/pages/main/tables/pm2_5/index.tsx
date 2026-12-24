@@ -12,12 +12,10 @@ function Pm2_5() {
     const { data,isLoading } = useAirQuality({
         latitude: province.latitude,
         longitude: province.longitude,
-        hourly: ['pm10', 'pm2_5'],
+        hourly: ['pm10','pm2_5'],
         start_date: from || undefined,
         end_date: to || undefined,
     })
-
-    console.log('data',data)
 
     return (
         <div className={'space-y-5'}>
