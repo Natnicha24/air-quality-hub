@@ -5,13 +5,17 @@ import CardHeader from "./card-header";
 
 interface IDailyAirQuality {
   data: {
-    pm10:number;
-    pm2_5:number;
+    pm10: number;
+    pm2_5: number;
   };
+  time: Date;
 }
 
-export default function DailyAirQuality({ data }: IDailyAirQuality) {
+export default function DailyAirQuality({ data, time = new Date() }: IDailyAirQuality) {
   const { theme } = useTheme();
+
+  console.log("pm10", data.pm10);
+  console.log("pm2.5", data.pm2_5);
 
   const series10 = [data.pm10];
   const series2_5 = [data.pm2_5];
@@ -47,7 +51,7 @@ export default function DailyAirQuality({ data }: IDailyAirQuality) {
             offsetY: -35,
             color: theme === "dark" ? "#FFFFFF" : "#1D2939",
             formatter: function (val: number) {
-              return val + "%";
+              return val.toFixed(2);
             },
           },
         },
@@ -87,7 +91,7 @@ export default function DailyAirQuality({ data }: IDailyAirQuality) {
   return (
     <div className="flex h-full flex-col justify-between rounded-2xl border border-gray-200 bg-gray-100 dark:border-gray-800 dark:bg-white/3">
       <div className="shadow-default flex flex-1 flex-col justify-between rounded-2xl bg-white px-5 pt-5 pb-5 sm:px-6 sm:pt-6 sm:pb-11 dark:bg-gray-900">
-        <CardHeader />
+        <CardHeader time={time} />
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 h-full items-center">
           <div>
             <div className="relative">

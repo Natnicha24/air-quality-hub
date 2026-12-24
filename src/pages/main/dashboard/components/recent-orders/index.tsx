@@ -28,7 +28,7 @@ export default function RankingOrders({ data }: IRecentOrders) {
       <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h3 className="text-lg font-semibold text-gray-800 dark:text-white/90">
-            Top 5 Highest PM2.5 Hours
+            Top 5 Highest Hours - Weekly
           </h3>
         </div>
       </div>

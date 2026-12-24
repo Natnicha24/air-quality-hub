@@ -7,3 +7,6 @@ export function formatDateTime(dateTime:Date){
     minute: "2-digit",
   })
 }
+
+export const toDDMMYYYY = (d: Date) =>
+  `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;

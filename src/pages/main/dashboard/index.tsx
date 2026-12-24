@@ -1,13 +1,12 @@
+import LoadingPage from "@/components/shared/loading-page";
 import { PageMeta } from "@/components/shared/page-meta";
 import { useState } from "react";
 import DailyAirQuality from "./components/daily-air-quality";
-import DemographicCard from "./components/demographic-card";
 import RankingOrders from "./components/recent-orders";
 import SearchDropDown from "./components/search-drop-down";
 import StatisticsChart from "./components/statistics-chart";
 import { THAILAND_PROVINCE_COORDS, type IProvinceCoord } from "./const/th_province";
 import { useAirQuality } from "./hook/get-weather";
-import LoadingPage from "@/components/shared/loading-page";
 
 export default function EcommercePage() {
   const [value, setValue] = useState<IProvinceCoord>(THAILAND_PROVINCE_COORDS[0]);
@@ -20,12 +19,16 @@ export default function EcommercePage() {
     forecast_days: 0,
   });
   console.log(data);
+  const pm10Series = data?.hourly?.pm10;
+  const pm25Series = data?.hourly?.pm2_5;
+  const latestPm10 = pm10Series?.[pm10Series.length - 1];
+  const latestPm2_5 = pm25Series?.[pm25Series.length - 1];
 
   return (
     <>
       <PageMeta
-        title="React.js Ecommerce Dashboard | TailAdmin - React.js Admin Dashboard Template"
-        description="This is React.js Ecommerce Dashboard page for TailAdmin - React.js Tailwind CSS Admin Dashboard Template"
+        title="Air Quality Dashboard | TailAdmin - React.js Admin Dashboard Template"
+        description="This is Air Quality Dashboard page for TailAdmin - React.js Tailwind CSS Admin Dashboard Template"
       />
 
       <div className="grid grid-cols-12 gap-4 md:gap-6">
@@ -36,28 +39,21 @@ export default function EcommercePage() {
         {data ? (
           <>
             <div className="col-span-12 xl:col-span-7">
-              <DailyAirQuality data={{ pm10: parseFloat(data?.hourly?.pm10?.[0].toFixed(2) || "0"), pm2_5: parseFloat(data?.hourly?.pm2_5?.[0].toFixed(2) || "0") }} />
+              <DailyAirQuality
+                data={{
+                  pm10: parseFloat(latestPm10?.toFixed(2) ?? "0"),
+                  pm2_5: parseFloat(latestPm2_5?.toFixed(2) ?? "0")
+                }}
+                time={new Date(data.hourly.time[data.hourly.time.length - 1])} />
             </div>
 
             <div className="col-span-12 xl:col-span-5">
               <RankingOrders data={data} />
             </div>
 
-            {/* <div className="col-span-12 xl:col-span-4">
-          <StatisticsChart />
-        </div> */}
-
             <div className="col-span-12">
-              <StatisticsChart />
+              <StatisticsChart data={data} />
             </div>
-
-            <div className="col-span-12 xl:col-span-5">
-              <DemographicCard />
-            </div>
-
-            {/* <div className="col-span-12 xl:col-span-7">
-          <RecentOrders />
-        </div> */}
           </>
         )
           : <LoadingPage />

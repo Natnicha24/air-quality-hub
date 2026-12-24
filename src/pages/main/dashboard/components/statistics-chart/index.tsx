@@ -1,19 +1,21 @@
 import { useTheme } from "@/contexts";
-import { useTranslations } from "@/i18n";
 import type { ApexOptions, ApexTooltipCustomOpts } from "apexcharts";
 import { useCallback, useMemo, useState } from "react";
 import ReactApexChart from "react-apexcharts";
+import type { IAirQualityData } from "../../hook/get-weather";
 import CardHeader from "./card-header";
-import { getStatisticsSeries, monthKeys, type StatisticTab } from "./data";
+import { getLast7DayLabels, getStatisticsSeries, type StatisticTab } from "./data";
 
 interface TooltipSeriesItem {
   name?: string;
 }
 
-export default function StatisticsChart() {
+interface IStatisticsChart {
+  data: IAirQualityData;
+}
+
+export default function StatisticsChart({ data }: IStatisticsChart) {
   const { theme } = useTheme();
-  const t = useTranslations("ecommerce.statistics");
-  const tMonths = useTranslations("ecommerce.months");
 
   const [selectedTab, setSelectedTab] = useState<StatisticTab>("overview");
   const [dateRangeFactor, setDateRangeFactor] = useState<number>(1);
@@ -27,15 +29,15 @@ export default function StatisticsChart() {
   }, []);
 
   const series = useMemo(
-    () => getStatisticsSeries(selectedTab, t, dateRangeFactor),
-    [selectedTab, t, dateRangeFactor],
+    () => getStatisticsSeries(selectedTab, dateRangeFactor, data),
+    [selectedTab, dateRangeFactor, data],
   );
 
   const colors = useMemo(() => {
     switch (selectedTab) {
-      case "sales":
+      case "PM10":
         return ["#465FFF"];
-      case "revenue":
+      case "PM2.5":
         return ["#9CB9FF"];
       case "overview":
       default:
@@ -140,7 +142,7 @@ export default function StatisticsChart() {
     },
     xaxis: {
       type: "category",
-      categories: monthKeys.map((key) => tMonths(key)),
+      categories: getLast7DayLabels(),
       axisBorder: {
         show: false,
       },

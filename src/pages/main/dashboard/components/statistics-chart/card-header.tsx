@@ -1,7 +1,5 @@
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
-import { useTranslations } from "@/i18n";
-import { CalendarIcon } from "@/icons";
 import { cn } from "@/utils";
 import flatpickr from "flatpickr";
 import { useEffect, useRef } from "react";
@@ -13,22 +11,28 @@ interface CardHeaderProps {
   onDateRangeChange: (dates: [Date, Date]) => void;
 }
 
-const tabs: StatisticTab[] = ["overview", "sales", "revenue"];
+const tabs: StatisticTab[] = ["overview", "PM10", "PM2.5"];
+
+const toDDMMYYYY = (d: Date) =>
+  `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
 
 export default function CardHeader({
   selectedTab,
   onTabChange,
   onDateRangeChange,
 }: CardHeaderProps) {
-  const t = useTranslations("ecommerce.statistics");
   const datePickerRef = useRef<HTMLInputElement>(null);
+
+  const now = new Date();
+  const weekAgo = new Date();
+  weekAgo.setDate(now.getDate() - 7);
 
   useEffect(() => {
     if (!datePickerRef.current) return;
 
     const today = new Date();
     const startDate = new Date();
-    startDate.setDate(today.getDate() - 30);
+    startDate.setDate(today.getDate() - 7);
 
     const fp = flatpickr(datePickerRef.current, {
       mode: "range",
@@ -59,10 +63,10 @@ export default function CardHeader({
     <div className="mb-6 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
       <div>
         <h3 className="text-lg font-semibold text-gray-800 dark:text-white/90">
-          {t("title")}
+          Daily Average PM2.5 & PM10 (7 Days)
         </h3>
         <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-          {t("subtitle")}
+          Mean of hourly readings per day หรือ Averaged from hourly data
         </p>
       </div>
 
@@ -81,18 +85,13 @@ export default function CardHeader({
                   : "text-gray-500 hover:bg-transparent hover:text-gray-900 dark:text-gray-400 dark:hover:bg-transparent dark:hover:text-white",
               )}
             >
-              {t(tab)}
+              {tab}
             </Button>
           ))}
         </ButtonGroup>
 
-        <div className="relative inline-flex items-center">
-          <CalendarIcon className="pointer-events-none absolute inset-s-3 top-1/2 z-10 -translate-y-1/2 text-gray-500 dark:text-gray-400" />
-          <input
-            ref={datePickerRef}
-            className="h-9 w-40 cursor-pointer rounded-lg border border-gray-200 bg-white ps-9 pe-3 text-sm font-medium text-gray-700 shadow-theme-xs outline-none hover:bg-gray-50 focus:border-brand-300 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700/50"
-            placeholder={t("selectDateRange")}
-          />
+        <div className="relative inline-flex items-center text-sm text-gray-500 dark:text-gray-400">
+          {toDDMMYYYY(weekAgo)}-{toDDMMYYYY(now)}
         </div>
       </div>
     </div>
