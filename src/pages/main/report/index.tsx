@@ -1,17 +1,18 @@
 import { PageMeta } from "@/components/shared/page-meta";
-import ReportFilterCard from "./components/report-filter-card";
-import { type IProvinceCoord } from "../dashboard/const/th_province";
-import { useState } from "react";
-import { useAirQuality } from "../dashboard/hook/get-weather";
-import ReportTable from "./components/report-table";
-import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { exportAirPollutionReportCsv, type IAirPollutionReportCsvRow } from "@/utils/exportAirPollutionReportCsv";
+import { useState } from "react";
+import { type IProvinceCoord } from "../dashboard/const/th_province";
+import { useAirQuality } from "../dashboard/hook/get-weather";
+import ReportFilterCard from "./components/report-filter-card";
+import ReportTable from "./components/report-table";
 
 export default function ReportPage() {
   const [province, setProvince] = useState<IProvinceCoord | null>(null);
   const [from, setFrom] = useState<string>("");
   const [to, setTo] = useState<string>("");
+  const [isExporting, setIsExporting] = useState<boolean>(false);
 
   const formatCsvTime = (raw: Date | string) => {
     const d = raw instanceof Date ? raw : new Date(raw);
@@ -51,6 +52,7 @@ export default function ReportPage() {
   };
 
   const handleDownloadCsv = () => {
+    setIsExporting(true);
     const csvRows = buildCsvRows();
     if (!csvRows.length) return;
 
@@ -58,12 +60,17 @@ export default function ReportPage() {
       .trim()
       .replace(/\s+/g, "-")
       .toLowerCase();
-
-    exportAirPollutionReportCsv(
-      csvRows,
-      `air-quality-${safeProvince}-${from || "start"}-${to || "end"}.csv`,
-    );
-  };
+    try {
+      exportAirPollutionReportCsv(
+        csvRows,
+        `air-quality-${safeProvince}-${from || "start"}-${to || "end"}.csv`,
+      );
+    } catch (error) {
+      console.error("Failed to export CSV:", error);
+    } finally {
+      setIsExporting(false);
+    }
+  }
 
   const ShowReportTable = () => {
     if (!province || !from.trim() || !to.trim()) {
@@ -94,9 +101,10 @@ export default function ReportPage() {
         <div className="flex justify-end">
           <Button
             variant="outline" className='bg-white hover:bg-yellow-100'
-            disabled={!data}
-            onClick={handleDownloadCsv}>
-            Download CSV
+            disabled={!data||isExporting}
+            onClick={handleDownloadCsv}
+          >
+            {isExporting ? "Loading..." : "Download CSV"}
           </Button>
         </div>
         <ShowReportTable />
