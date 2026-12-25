@@ -17,8 +17,11 @@ function Pm2_5BadgeStatus({pm2_5}:IPm2_5BadgeStatus){
     else if(pm2_5 < 201){
     return <Badge variant="light" color="warning">Unhealthy</Badge>
    }
-   else {
+    else if(pm2_5 > 201){
     return <Badge variant="light" color="error">Very Unhealthy</Badge>
+   }
+   else {
+    return <Badge variant="light" color="gray">-</Badge>
    }
 }
 

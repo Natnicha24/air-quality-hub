@@ -17,8 +17,11 @@ function Pm10BadgeStatus({ pm10 }: IPm10BadgeStatus) {
     else if (pm10 < 181) {
         return <Badge variant="light" color="warning">Unhealthy</Badge>
     }
-    else {
+    else if (pm10 > 180) {
         return <Badge variant="light" color="error">Very Unhealthy</Badge>
+    }
+    else {
+        return <Badge variant="light" color="gray">-</Badge>
     }
 }
 
