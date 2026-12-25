@@ -1,10 +1,8 @@
 import {
   BoxIcon,
   LayoutGridIcon,
-  PageIcon,
   PieChartIcon,
-  PluginIcon,
-  TableIcon
+  PluginIcon
 } from "@/icons";
 import { Cloud, FileSpreadsheet, Scale } from "lucide-react";
 import type { NavItem } from "./types";
