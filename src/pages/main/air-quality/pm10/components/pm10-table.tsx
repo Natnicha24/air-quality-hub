@@ -2,6 +2,7 @@ import DataTable, { type IDataTableColumn } from "@/components/shared/data-table
 import type { IAirQualityData } from "@/pages/main/dashboard/hook/get-weather";
 import { useMemo } from "react";
 import Pm10BadgeStatus from "./pm10-badge-status";
+import { fmtTime } from "@/utils/format-date-time";
 
 interface IPm10Table {
     data?: IAirQualityData;
@@ -12,9 +13,6 @@ interface Pm10Row {
     time: Date
     pm10: number | null
 }
-
-const fmtTime = (d: Date) =>
-    `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`
 
 const fmtValue = (v: number | null) =>
     v === null || Number.isNaN(v) ? "–" : v.toFixed(2)

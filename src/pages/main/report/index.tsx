@@ -6,11 +6,19 @@ import { useAirQuality } from "../dashboard/hook/get-weather";
 import ReportTable from "./components/report-table";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { exportAirPollutionReportCsv, type IAirPollutionReportCsvRow } from "@/utils/exportAirPollutionReportCsv";
 
 export default function ReportPage() {
   const [province, setProvince] = useState<IProvinceCoord | null>(null);
   const [from, setFrom] = useState<string>("");
   const [to, setTo] = useState<string>("");
+
+  const formatCsvTime = (raw: Date | string) => {
+    const d = raw instanceof Date ? raw : new Date(raw);
+    if (Number.isNaN(d.getTime())) return String(raw);
+    const pad = (n: number) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  };
 
   const { data, isLoading } = useAirQuality({
     latitude: province?.latitude || 0,
@@ -22,6 +30,40 @@ export default function ReportPage() {
     forecast_days: 0,
     enabled: !!province && !!from.trim() && !!to.trim(),
   })
+
+  const buildCsvRows = (): IAirPollutionReportCsvRow[] => {
+    const hourly = data?.hourly;
+    if (!hourly?.time?.length) return [];
+
+    return hourly.time
+      .map((t, i) => ({
+        time: formatCsvTime(t),
+        pm2_5: hourly.pm2_5?.[i] ?? null,
+        pm10: hourly.pm10?.[i] ?? null,
+        carbon_monoxide: hourly.carbon_monoxide?.[i] ?? null,
+        nitrogen_dioxide: hourly.nitrogen_dioxide?.[i] ?? null,
+        ozone: hourly.ozone?.[i] ?? null,
+        carbon_dioxide: hourly.carbon_dioxide?.[i] ?? null,
+        dust: hourly.dust?.[i] ?? null,
+        uv_index: hourly.uv_index?.[i] ?? null,
+      }))
+      .reverse();
+  };
+
+  const handleDownloadCsv = () => {
+    const csvRows = buildCsvRows();
+    if (!csvRows.length) return;
+
+    const safeProvince = (province?.nameEn || "report")
+      .trim()
+      .replace(/\s+/g, "-")
+      .toLowerCase();
+
+    exportAirPollutionReportCsv(
+      csvRows,
+      `air-quality-${safeProvince}-${from || "start"}-${to || "end"}.csv`,
+    );
+  };
 
   const ShowReportTable = () => {
     if (!province || !from.trim() || !to.trim()) {
@@ -50,7 +92,10 @@ export default function ReportPage() {
           setTo={setTo}
         />
         <div className="flex justify-end">
-          <Button variant="outline" className='bg-white hover:bg-yellow-200' disabled={!data}>
+          <Button
+            variant="outline" className='bg-white hover:bg-yellow-100'
+            disabled={!data}
+            onClick={handleDownloadCsv}>
             Download CSV
           </Button>
         </div>

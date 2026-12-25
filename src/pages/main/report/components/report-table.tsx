@@ -1,5 +1,6 @@
 import DataTable, { type IDataTableColumn } from "@/components/shared/data-table";
 import type { IAirQualityData } from "@/pages/main/dashboard/hook/get-weather";
+import { fmtTime } from "@/utils/format-date-time";
 import { useMemo } from "react";    
 
 interface IReportTable {
@@ -18,9 +19,6 @@ interface IReportRow {
     dust: number | null
     uv_index: number | null
 }
-
-const fmtTime = (d: Date) =>
-    `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`
 
 const fmtValue = (v: number | null) =>
     v === null || Number.isNaN(v) ? "–" : v.toFixed(2)
