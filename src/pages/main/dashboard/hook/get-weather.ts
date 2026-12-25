@@ -22,14 +22,14 @@ export interface IAirQualityData {
   };
   hourly: {
     time: Date[];
-    pm10: Float32Array | null;
-    pm2_5: Float32Array | null;
-    carbon_monoxide: Float32Array | null;
-    nitrogen_dioxide: Float32Array | null;
-    ozone: Float32Array | null;
-    carbon_dioxide: Float32Array | null;
-    dust: Float32Array | null;
-    uv_index: Float32Array | null;
+    pm10?: Float32Array | null;
+    pm2_5?: Float32Array | null;
+    carbon_monoxide?: Float32Array | null;
+    nitrogen_dioxide?: Float32Array | null;
+    ozone?: Float32Array | null;
+    carbon_dioxide?: Float32Array | null;
+    dust?: Float32Array | null;
+    uv_index?: Float32Array | null;
   };
 }
 
@@ -87,15 +87,14 @@ const fetchAirQuality = async ({
         { length },
         (_, i) => new Date((start + i * interval+(isDashBoard?utcOffsetSeconds:0)) * 1000),
       ),
-      pm10: hourlyData.variables(0)?.valuesArray() ?? null,
-      pm2_5: hourlyData.variables(1)?.valuesArray() ?? null,
-      carbon_monoxide: hourlyData.variables(2)?.valuesArray() ?? null,
-      nitrogen_dioxide: hourlyData.variables(3)?.valuesArray() ?? null,
-      ozone: hourlyData.variables(4)?.valuesArray() ?? null,
-      carbon_dioxide: hourlyData.variables(5)?.valuesArray() ?? null,
-      dust: hourlyData.variables(6)?.valuesArray() ?? null,
-      uv_index: hourlyData.variables(7)?.valuesArray() ?? null,
-    },
+      // only include the variables actually requested — variables(i) maps to hourly[i] (request order)
+      ...Object.fromEntries(
+        hourly.map((name, i) => [
+          name,
+          hourlyData.variables(i)?.valuesArray() ?? null,
+        ]),
+      ),
+    } as IAirQualityData['hourly'],
   };
 };
 
