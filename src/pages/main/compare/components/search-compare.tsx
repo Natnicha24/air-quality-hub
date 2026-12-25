@@ -15,8 +15,8 @@ interface ISearchCompare {
 
 function SearchCompare({ firstValue, setFirstValue, secondValue, setSecondValue }: ISearchCompare) {
     const province_option = [...THAILAND_PROVINCE_COORDS];
-    const [valueFirstProvince, setValueFirstProvince] = useState<IProvinceCoord | null>(null);
-    const [valueSecondProvince, setValueSecondProvince] = useState<IProvinceCoord | null>(null);
+    const [valueFirstProvince, setValueFirstProvince] = useState<IProvinceCoord | null>(firstValue);
+    const [valueSecondProvince, setValueSecondProvince] = useState<IProvinceCoord | null>(secondValue);
 
 
     const handleCompare = () => {

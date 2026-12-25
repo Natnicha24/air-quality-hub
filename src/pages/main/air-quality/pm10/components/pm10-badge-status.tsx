@@ -1,10 +1,13 @@
 import { Badge } from "@/components/ui/badge"
 
 interface IPm10BadgeStatus {
-    pm10: number
+    pm10: number | null
 }
 
 function Pm10BadgeStatus({ pm10 }: IPm10BadgeStatus) {
+    if (pm10 === null || pm10 === undefined) {
+        return <Badge variant="light" color="gray">-</Badge>
+    }
     if (pm10 < 51) {
         return <Badge variant="light" color="primary">Very Good</Badge>
     }
