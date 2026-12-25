@@ -16,7 +16,8 @@ export default function ComparePage() {
     hourly: ['pm10', 'pm2_5', 'carbon_monoxide', 'nitrogen_dioxide', 'ozone', 'carbon_dioxide', 'dust', 'uv_index'],
     past_days: 1,
     forecast_days: 0,
-    isDashBoard: true
+    isDashBoard: true,
+    enabled: !!firstValue && !!secondValue
   });
 
   const { data: secondCities, isLoading: secondLoading } = useAirQuality({
@@ -25,11 +26,9 @@ export default function ComparePage() {
     hourly: ['pm10', 'pm2_5', 'carbon_monoxide', 'nitrogen_dioxide', 'ozone', 'carbon_dioxide', 'dust', 'uv_index'],
     past_days: 1,
     forecast_days: 0,
-    isDashBoard: true
+    isDashBoard: true,
+    enabled: !!firstValue && !!secondValue
   });
-
-  console.log(firstCities)
-  
 
   return (
     <div>
@@ -39,7 +38,7 @@ export default function ComparePage() {
       />
       <div className="space-y-5">
         <SearchCompare firstValue={firstValue} setFirstValue={setFirstValue} secondValue={secondValue} setSecondValue={setSecondValue} />
-       <div className='text-end text-gray-500 w-full'>{formatDateTime(firstCities?.hourly.time[firstCities?.hourly.time.length - 1] || new Date())}</div>
+        <div className='text-end text-gray-500 w-full'>{formatDateTime(firstCities?.hourly.time[firstCities?.hourly.time.length - 1] || new Date())}</div>
         <CompareTable
           firstCity={firstCities}
           secondCity={secondCities}

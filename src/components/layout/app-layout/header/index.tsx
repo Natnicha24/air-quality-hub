@@ -44,16 +44,18 @@ export default function AppHeader() {
             )}
           </Button>
 
-          <Link to="/" className="flex w-full items-center justify-center xl:hidden">
-            <img
-              className="h-8 dark:hidden"
-              src="/images/logo/logo.svg"
-              alt="Logo"
-            />
-          </Link>
-          <Link to="/" className="flex w-full text-center items-center justify-center hidden xl:block">
-           <p className="text-lg font-bold">Air Quality</p>
-          </Link>
+          <div className="flex w-full items-center justify-center">
+            <Link to="/" className="flex items-center justify-center xl:hidden">
+              <img
+                className="h-8 dark:hidden"
+                src="/images/logo/logo.svg"
+                alt="Logo"
+              />
+            </Link>
+            <Link to="/" className="flex w-full text-center items-center justify-center hidden xl:block">
+              <p className="text-lg font-bold">Air Quality</p>
+            </Link>
+          </div>
         </div>
       </div>
     </header>

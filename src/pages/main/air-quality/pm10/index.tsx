@@ -15,9 +15,8 @@ function Pm10() {
         hourly: ['pm10'],
         start_date: from || undefined,
         end_date: to || undefined,
+        enabled:!!province&&!!from&&!!to
     })
-
-    console.log('data',data)
 
     return (
         <div className={'space-y-5'}>
