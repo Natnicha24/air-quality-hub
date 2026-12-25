@@ -5,11 +5,10 @@ import {
   PageIcon,
   PieChartIcon,
   PluginIcon,
-  TableIcon,
-  UserCircleIcon
+  TableIcon
 } from "@/icons";
+import { Cloud, Scale } from "lucide-react";
 import type { NavItem } from "./types";
-import { Cloud } from "lucide-react";
 
 export const navItems: NavItem[] = [
   {
@@ -18,17 +17,17 @@ export const navItems: NavItem[] = [
     path: "/"
   },
   {
+    icon: <Scale className="size-6" />,
+    key: "compare",
+    path: "/compare",
+  },
+  {
     key: "airQuality",
     icon: <Cloud className="size-6" />,
     subItems: [
       { key: "pm10", path: "/pm10", pro: false },
       { key: "pm2_5", path: "/pm2_5", pro: false },
     ],
-  },
-  {
-    icon: <UserCircleIcon className="size-6" />,
-    key: "userProfile",
-    path: "/profile",
   },
   {
     key: "forms",

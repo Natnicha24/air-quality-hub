@@ -17,12 +17,13 @@ export default function DashBoardPage() {
     hourly: ['pm10', 'pm2_5'],
     past_days: 7,
     forecast_days: 0,
+    isDashBoard:true
   });
   const pm10Series = data?.hourly?.pm10;
   const pm25Series = data?.hourly?.pm2_5;
   const latestPm10 = pm10Series?.[pm10Series.length - 1];
   const latestPm2_5 = pm25Series?.[pm25Series.length - 1];
-
+console.log(data)
   return (
     <>
       <PageMeta

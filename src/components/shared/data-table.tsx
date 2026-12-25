@@ -26,6 +26,8 @@ interface IDataTableProps<T> {
     pageSize?: number
     loading?: boolean
     emptyText?: string
+    /** when false, hides the pagination footer and renders all rows */
+    showPagination?: boolean
 }
 
 const getPageNumbers = (page: number, total: number): (number | "…")[] => {
@@ -42,6 +44,7 @@ export default function DataTable<T>({
     pageSize = 10,
     loading = false,
     emptyText = "No data",
+    showPagination = true,
 }: IDataTableProps<T>) {
     const [page, setPage] = useState(1)
     // one sorted column at a time: asc -> desc -> none
@@ -73,7 +76,9 @@ export default function DataTable<T>({
     const currentPage = Math.min(page, totalPages)
     const from = sortedRows.length === 0 ? 0 : (currentPage - 1) * pageSize + 1
     const to = Math.min(currentPage * pageSize, sortedRows.length)
-    const pageRows = sortedRows.slice((currentPage - 1) * pageSize, to)
+    const pageRows = showPagination
+        ? sortedRows.slice((currentPage - 1) * pageSize, to)
+        : sortedRows
 
     return (
         <Table>
@@ -132,6 +137,7 @@ export default function DataTable<T>({
                 )}
 
                 {/* Pagination footer */}
+                {showPagination && (
                 <TableRow>
                     <TableCell colSpan={columns.length} className="border-b-0! px-5 py-3">
                         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -177,6 +183,7 @@ export default function DataTable<T>({
                         </div>
                     </TableCell>
                 </TableRow>
+                )}
             </TableBody>
         </Table>
     )

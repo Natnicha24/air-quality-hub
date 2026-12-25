@@ -4,7 +4,6 @@ import AppLayout from "./components/layout/app-layout";
 import DashBoardPage from "./pages/main/dashboard";
 import FormElementsPage from "./pages/main/forms/form-elements";
 import { BlankPage, Error404Page } from "./pages/main/pages";
-import ProfilePage from "./pages/main/profile";
 import { AuthLayout, SignInPage, SignUpPage } from "./pages/others/auth";
 import BarChartPage from "./pages/others/charts/bar-chart";
 import LineChartPage from "./pages/others/charts/line-chart";
@@ -14,8 +13,9 @@ import Badges from "./pages/others/ui-elements/badges";
 import Buttons from "./pages/others/ui-elements/buttons";
 import Images from "./pages/others/ui-elements/images";
 import Videos from "./pages/others/ui-elements/videos";
-import Pm10 from "./pages/main/tables/pm10";
-import Pm2_5 from "./pages/main/tables/pm2_5";
+import Pm10 from "./pages/main/air-quality/pm10";
+import Pm2_5 from "./pages/main/air-quality/pm2_5";
+import ComparePage from "./pages/main/compare";
 
 export default function App() {
   return (
@@ -28,7 +28,7 @@ export default function App() {
         <Route path="/pm2_5" element={<Pm2_5 />} />
 
         {/* Others Page */}
-        <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/compare" element={<ComparePage />} />
         {/* <Route path="/calendar" element={<CalendarPage />} /> */}
         <Route path="/blank" element={<BlankPage />} />
 

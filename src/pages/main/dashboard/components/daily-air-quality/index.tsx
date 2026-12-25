@@ -102,7 +102,7 @@ export default function DailyAirQuality({ data, time = new Date() }: IDailyAirQu
               </div>
 
               <span className="absolute bottom-2.5 left-1/2 -translate-x-1/2 rounded-full bg-green-50 px-3 py-1 text-xs font-medium text-green-600 dark:bg-green-500/15 dark:text-green-500">
-                PM10
+                PM10 (μg/m³)
               </span>
             </div>
           </div>
@@ -118,7 +118,7 @@ export default function DailyAirQuality({ data, time = new Date() }: IDailyAirQu
               </div>
 
               <span className="absolute bottom-2.5 left-1/2 -translate-x-1/2 rounded-full bg-green-50 px-3 py-1 text-xs font-medium text-green-600 dark:bg-green-500/15 dark:text-green-500">
-                PM2.5
+                PM2.5 (μg/m³)
               </span>
             </div>
           </div>
