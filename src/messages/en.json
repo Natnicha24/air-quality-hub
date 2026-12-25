@@ -53,6 +53,7 @@
       "taskList": "List",
       "kanban": "Kanban",
       "report": "Report",
+      "location":"Location",
       "formElements": "Form Elements",
       "formLayout": "Form Layout",
       "tables": "Tables",

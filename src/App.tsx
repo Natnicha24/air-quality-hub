@@ -16,6 +16,7 @@ import Badges from "./pages/others/ui-elements/badges";
 import Buttons from "./pages/others/ui-elements/buttons";
 import Images from "./pages/others/ui-elements/images";
 import Videos from "./pages/others/ui-elements/videos";
+import LocationPage from "./pages/main/location";
 
 export default function App() {
   return (
@@ -29,14 +30,11 @@ export default function App() {
 
         {/* Others Page */}
         <Route path="/compare" element={<ComparePage />} />
-        {/* <Route path="/calendar" element={<CalendarPage />} /> */}
         <Route path="/blank" element={<BlankPage />} />
 
         {/* Forms */}
         <Route path="/report" element={<ReportPage />} />
-
-        {/* Tables */}
-        {/* <Route path="/basic-tables" element={<BasicTablesPage />} /> */}
+        <Route path="/location" element={<LocationPage />} />
 
         {/* Ui Elements */}
         <Route path="/alerts" element={<Alerts />} />

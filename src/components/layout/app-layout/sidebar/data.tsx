@@ -4,7 +4,7 @@ import {
   PieChartIcon,
   PluginIcon
 } from "@/icons";
-import { Cloud, FileSpreadsheet, Scale } from "lucide-react";
+import { Cloud, FileSpreadsheet, LocateIcon, Scale } from "lucide-react";
 import type { NavItem } from "./types";
 
 export const navItems: NavItem[] = [
@@ -31,19 +31,11 @@ export const navItems: NavItem[] = [
     icon: <FileSpreadsheet className="size-6" />,
     path: "/report"
   },
-  // {
-  //   key: "tables",
-  //   icon: <TableIcon className="size-6" />,
-  //   subItems: [{ key: "basicTables", path: "/basic-tables", pro: false }],
-  // },
-  // {
-  //   key: "pages",
-  //   icon: <PageIcon className="size-6" />,
-  //   subItems: [
-  //     { key: "blankPage", path: "/blank" },
-  //     { key: "error404", path: "/error-404" },
-  //   ],
-  // },
+  {
+    key: "location",
+    icon: <LocateIcon className="size-6" />,
+    path: "/location"
+  },
 ];
 
 export const othersItems: NavItem[] = [
