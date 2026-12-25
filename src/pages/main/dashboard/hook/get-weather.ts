@@ -11,6 +11,8 @@ export interface IAirQualityParams {
   start_date?: string;
   end_date?: string;
   isDashBoard?:boolean
+  /** when false, the query does not fire (default true) */
+  enabled?: boolean;
 }
 
 export interface IAirQualityData {
@@ -105,5 +107,6 @@ export function useAirQuality(params: IAirQualityParams) {
     queryKey: ['air-quality', params.latitude, params.longitude, hourlyKey, params.start_date, params.end_date],
     queryFn: () => fetchAirQuality(params),
     staleTime: 10 * 60 * 1000,
+    enabled: params.enabled !== false,
   });
 }

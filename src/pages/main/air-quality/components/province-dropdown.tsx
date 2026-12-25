@@ -17,7 +17,7 @@ function ProvinceDropdown({ value, setValue }: IProvinceDropdown) {
                 className="w-full"
                 render={
                     <Button variant="outline" className="w-full justify-between mb-0">
-                        {value ? value.nameEn : "เลือกจังหวัด"}
+                        {value ? value.nameEn : <p className='text-gray-400'>Choose Province</p>}
                         <ChevronDownIcon />
                     </Button>
                 }

@@ -80,8 +80,54 @@ export default function DataTable<T>({
         ? sortedRows.slice((currentPage - 1) * pageSize, to)
         : sortedRows
 
+    const paginationFooter = showPagination ? (
+        <div className="px-5 py-3">
+            <div className="flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-between">
+                <p className="text-sm text-gray-500 dark:text-gray-400">
+                    Showing {from}–{to} of {rows.length}
+                </p>
+                <Pagination className="mx-0 w-auto justify-center sm:justify-end">
+                    <PaginationContent className="flex-wrap justify-center">
+                        <PaginationItem>
+                            <PaginationPrevious
+                                disabled={currentPage === 1}
+                                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                            />
+                        </PaginationItem>
+
+                        {getPageNumbers(currentPage, totalPages).map((p, i) =>
+                            p === "…" ? (
+                                <PaginationItem key={`ellipsis-${i}`}>
+                                    <PaginationEllipsis />
+                                </PaginationItem>
+                            ) : (
+                                <PaginationItem key={p}>
+                                    <PaginationLink
+                                        isActive={p === currentPage}
+                                        onClick={() => setPage(p)}
+                                    >
+                                        {p}
+                                    </PaginationLink>
+                                </PaginationItem>
+                            ),
+                        )}
+
+                        <PaginationItem>
+                            <PaginationNext
+                                disabled={currentPage === totalPages}
+                                onClick={() =>
+                                    setPage((p) => Math.min(totalPages, p + 1))
+                                }
+                            />
+                        </PaginationItem>
+                    </PaginationContent>
+                </Pagination>
+            </div>
+        </div>
+    ) : undefined
+
     return (
-        <Table>
+        <Table footer={paginationFooter}>
             <TableHeader>
                 <TableRow>
                     {columns.map((col, i) => (
@@ -136,54 +182,6 @@ export default function DataTable<T>({
                     ))
                 )}
 
-                {/* Pagination footer */}
-                {showPagination && (
-                <TableRow>
-                    <TableCell colSpan={columns.length} className="border-b-0! px-5 py-3">
-                        <div className="flex flex-wrap items-center justify-between gap-3">
-                            <p className="text-sm text-gray-500 dark:text-gray-400">
-                                Showing {from}–{to} of {rows.length}
-                            </p>
-                            <Pagination className="mx-0 w-auto justify-end">
-                                <PaginationContent>
-                                    <PaginationItem>
-                                        <PaginationPrevious
-                                            disabled={currentPage === 1}
-                                            onClick={() => setPage((p) => Math.max(1, p - 1))}
-                                        />
-                                    </PaginationItem>
-
-                                    {getPageNumbers(currentPage, totalPages).map((p, i) =>
-                                        p === "…" ? (
-                                            <PaginationItem key={`ellipsis-${i}`}>
-                                                <PaginationEllipsis />
-                                            </PaginationItem>
-                                        ) : (
-                                            <PaginationItem key={p}>
-                                                <PaginationLink
-                                                    isActive={p === currentPage}
-                                                    onClick={() => setPage(p)}
-                                                >
-                                                    {p}
-                                                </PaginationLink>
-                                            </PaginationItem>
-                                        ),
-                                    )}
-
-                                    <PaginationItem>
-                                        <PaginationNext
-                                            disabled={currentPage === totalPages}
-                                            onClick={() =>
-                                                setPage((p) => Math.min(totalPages, p + 1))
-                                            }
-                                        />
-                                    </PaginationItem>
-                                </PaginationContent>
-                            </Pagination>
-                        </div>
-                    </TableCell>
-                </TableRow>
-                )}
             </TableBody>
         </Table>
     )

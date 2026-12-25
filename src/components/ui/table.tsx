@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 interface TableProps {
   children: ReactNode;
   className?: string;
+  /** rendered below the scrollable table — stays fixed during horizontal scroll */
+  footer?: ReactNode;
 }
 
 interface TableHeaderProps {
@@ -26,10 +28,13 @@ interface TableCellProps extends React.TdHTMLAttributes<HTMLTableCellElement> {
   className?: string;
 }
 
-const Table: React.FC<TableProps> = ({ children, className }) => {
+const Table: React.FC<TableProps> = ({ children, className, footer }) => {
   return (
-    <div className="overflow-hidden rounded-lg border border-gray-200">
-      <table className={`min-w-full bg-white dark:bg-gray-900 ${className}`}>{children}</table>
+    <div className="rounded-lg border border-gray-200">
+      <div className="overflow-x-auto">
+        <table className={`min-w-full bg-white dark:bg-gray-900 ${className}`}>{children}</table>
+      </div>
+      {footer}
     </div>
   );
 };
