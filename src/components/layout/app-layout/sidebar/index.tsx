@@ -9,7 +9,7 @@ import type { MenuType, NavItem } from "./types";
 const menuSections: { type: MenuType; labelKey: string; items: NavItem[] }[] = [
   { type: "main", labelKey: "groups.menu", items: navItems },
   { type: "support", labelKey: "groups.support", items: supportItems },
-  { type: "others", labelKey: "groups.others", items: othersItems },
+  // { type: "others", labelKey: "groups.others", items: othersItems },
 ];
 
 const findMatchingSubmenu = (path: string) => {

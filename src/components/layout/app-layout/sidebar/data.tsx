@@ -1,13 +1,12 @@
 import {
   BoxIcon,
   LayoutGridIcon,
-  ListIcon,
   PageIcon,
   PieChartIcon,
   PluginIcon,
   TableIcon
 } from "@/icons";
-import { Cloud, Scale } from "lucide-react";
+import { Cloud, FileSpreadsheet, Scale } from "lucide-react";
 import type { NavItem } from "./types";
 
 export const navItems: NavItem[] = [
@@ -15,11 +14,6 @@ export const navItems: NavItem[] = [
     icon: <LayoutGridIcon className="size-6" />,
     key: "dashboard",
     path: "/"
-  },
-  {
-    icon: <Scale className="size-6" />,
-    key: "compare",
-    path: "/compare",
   },
   {
     key: "airQuality",
@@ -30,23 +24,28 @@ export const navItems: NavItem[] = [
     ],
   },
   {
-    key: "forms",
-    icon: <ListIcon className="size-6" />,
-    subItems: [{ key: "formElements", path: "/form-elements", pro: false }],
+    icon: <Scale className="size-6" />,
+    key: "compare",
+    path: "/compare",
   },
   {
-    key: "tables",
-    icon: <TableIcon className="size-6" />,
-    subItems: [{ key: "basicTables", path: "/basic-tables", pro: false }],
+    key: "report",
+    icon: <FileSpreadsheet className="size-6" />,
+    path: "/report"
   },
-  {
-    key: "pages",
-    icon: <PageIcon className="size-6" />,
-    subItems: [
-      { key: "blankPage", path: "/blank" },
-      { key: "error404", path: "/error-404" },
-    ],
-  },
+  // {
+  //   key: "tables",
+  //   icon: <TableIcon className="size-6" />,
+  //   subItems: [{ key: "basicTables", path: "/basic-tables", pro: false }],
+  // },
+  // {
+  //   key: "pages",
+  //   icon: <PageIcon className="size-6" />,
+  //   subItems: [
+  //     { key: "blankPage", path: "/blank" },
+  //     { key: "error404", path: "/error-404" },
+  //   ],
+  // },
 ];
 
 export const othersItems: NavItem[] = [

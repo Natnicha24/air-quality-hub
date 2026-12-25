@@ -33,7 +33,7 @@ export default function App() {
         <Route path="/blank" element={<BlankPage />} />
 
         {/* Forms */}
-        <Route path="/form-elements" element={<FormElementsPage />} />
+        <Route path="/report" element={<FormElementsPage />} />
 
         {/* Tables */}
         {/* <Route path="/basic-tables" element={<BasicTablesPage />} /> */}
