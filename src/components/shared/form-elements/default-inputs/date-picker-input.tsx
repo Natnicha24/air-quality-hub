@@ -31,6 +31,9 @@ export default function DatePickerInput({
 
     fpRef.current = flatpickr(dateInputRef.current, {
       mode: "single",
+      // keep flatpickr UI on mobile — otherwise it injects a second native
+      // type="date" input next to ours (the mm/dd/yyyy box)
+      disableMobile: true,
       dateFormat: "Y-m-d",
       defaultDate: value || undefined,
       minDate: minDate || undefined,

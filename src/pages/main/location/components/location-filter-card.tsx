@@ -34,7 +34,7 @@ function LocationFilterCard({ latitude, longitude, from, to, setLatitude, setLon
         <Card>
             <CardTitle>Filter</CardTitle>
             <CardContent>
-                <div className='grid grid-cols-2 gap-4'>
+                <div className='grid grid-cols-1 lg:grid-cols-2 gap-4'>
                     <div className="space-y-2">
                         <p className='text-sm'>Latitude</p>
                         <Input type="text" placeholder="Enter latitude" value={valueLatitude} onChange={(e) => setValueLatitude(e.target.value)} />

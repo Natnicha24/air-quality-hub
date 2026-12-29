@@ -16,8 +16,8 @@ function ProvinceDropdown({ value, setValue }: IProvinceDropdown) {
             <DropdownMenuTrigger
                 className="w-full"
                 render={
-                    <Button variant="outline" className="w-full justify-between mb-0">
-                        {value ? value.nameEn : <p className='text-gray-400'>Choose Province</p>}
+                    <Button variant="outline" className="w-full justify-between mb-0 overflow-hidden truncate">
+                        {value ? <p className='truncate'>{value.nameEn}</p> : <p className='text-gray-400'>Choose Province</p>}
                         <ChevronDownIcon />
                     </Button>
                 }
