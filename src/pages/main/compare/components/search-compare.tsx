@@ -30,15 +30,17 @@ function SearchCompare({ firstValue, setFirstValue, secondValue, setSecondValue 
     return (
         <Card>
             <CardContent className='space-y-3'>
-                <div className="w-full grid grid-cols-5 gap-2">
-                    <div className="col-span-2">
+                <div className="w-full grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-2">
+                    <div className="col-span-2 md:col-span-1 lg:col-span-2">
                         <DropdownMenu>
                             <DropdownMenuTrigger
                                 className="w-full"
                                 render={
-                                    <Button variant="outline" className="w-full justify-between">
-                                        {valueFirstProvince ? valueFirstProvince.nameEn : "Choose Province"}
-                                        <ChevronDownIcon />
+                                    <Button variant="outline" className="w-full justify-between overflow-hidden">
+                                        <span className="truncate">
+                                            {valueFirstProvince ? valueFirstProvince.nameEn : "Choose Province"}
+                                        </span>
+                                        <ChevronDownIcon className="shrink-0" />
                                     </Button>
                                 }
                             />
@@ -51,17 +53,19 @@ function SearchCompare({ firstValue, setFirstValue, secondValue, setSecondValue 
                             </DropdownMenuContent>
                         </DropdownMenu>
                     </div>
-                    <div className="col-span-1 flex items-center justify-center">
+                    <div className="col-span-1 md:col-span-1 lg:col-span-1 flex items-center justify-center">
                         <Scale className='w-6 h-6' />
                     </div>
-                    <div className="col-span-2">
+                    <div className="col-span-2 md:col-span-1 lg:col-span-2">
                         <DropdownMenu>
                             <DropdownMenuTrigger
                                 className="w-full"
                                 render={
-                                    <Button variant="outline" className="w-full justify-between">
-                                        {valueSecondProvince ? valueSecondProvince.nameEn : "Choose Province"}
-                                        <ChevronDownIcon />
+                                    <Button variant="outline" className="w-full justify-between overflow-hidden">
+                                        <span className="truncate">
+                                            {valueSecondProvince ? valueSecondProvince.nameEn : "Choose Province"}
+                                        </span>
+                                        <ChevronDownIcon className="shrink-0" />
                                     </Button>
                                 }
                             />

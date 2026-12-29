@@ -12,6 +12,8 @@ export default function TimeSelectInput() {
 
     if (timeInputRef.current) {
       timeFp = flatpickr(timeInputRef.current, {
+        // keep flatpickr UI on mobile — avoids a duplicate native time input
+        disableMobile: true,
         enableTime: true,
         noCalendar: true,
         dateFormat: "h:i K",

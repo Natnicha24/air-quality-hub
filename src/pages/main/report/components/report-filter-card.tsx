@@ -34,16 +34,16 @@ function ReportFilterCard({ province, setProvince, from, setFrom, to, setTo }: I
         <Card>
             <CardTitle>Filter</CardTitle>
             <CardContent>
-                <div className='grid grid-cols-3 gap-4'>
-                    <div className="space-y-2">
+                <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4'>
+                    <div className="space-y-2 col-span-1 md:col-span-2 lg:col-span-1">
                         <p className='text-sm'>Province</p>
                         <ProvinceDropdown value={valueProvince} setValue={setValueProvince} />
                     </div>
-                    <div className="space-y-2">
+                    <div className="space-y-2 col-span-1 md:col-span-1 lg:col-span-1">
                         <p className='text-sm'>From</p>
                         <DatePickerInput value={valueFrom} onChange={setValueFrom} maxDate={valueTo.trim() || new Date().toISOString().split('T')[0]} />
                     </div>
-                    <div className="space-y-2">
+                    <div className="space-y-2 col-span-1 md:col-span-1 lg:col-span-1">
                         <p className='text-sm'>To</p>
                         <DatePickerInput value={valueTo} onChange={setValueTo} minDate={valueFrom} maxDate={new Date().toISOString().split('T')[0]} />
                     </div>
