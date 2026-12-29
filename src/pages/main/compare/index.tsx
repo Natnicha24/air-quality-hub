@@ -33,8 +33,8 @@ export default function ComparePage() {
   return (
     <div>
       <PageMeta
-        title="React.js Profile Dashboard | TailAdmin - React.js Admin Dashboard Template"
-        description="This is React.js Profile Dashboard page for TailAdmin - React.js Tailwind CSS Admin Dashboard Template"
+        title="Compare Air Quality"
+        description="Compare air quality data between different locations"
       />
       <div className="space-y-5">
         <SearchCompare firstValue={firstValue} setFirstValue={setFirstValue} secondValue={secondValue} setSecondValue={setSecondValue} />
