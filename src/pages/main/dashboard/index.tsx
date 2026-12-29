@@ -27,8 +27,8 @@ export default function DashBoardPage() {
   return (
     <>
       <PageMeta
-        title="Air Quality Dashboard | TailAdmin - React.js Admin Dashboard Template"
-        description="This is Air Quality Dashboard page for TailAdmin - React.js Tailwind CSS Admin Dashboard Template"
+        title="Air Quality Dashboard"
+        description="Monitor air quality in Thailand with real-time data and forecasts"
       />
 
       <div className="grid grid-cols-12 gap-4 md:gap-6">
